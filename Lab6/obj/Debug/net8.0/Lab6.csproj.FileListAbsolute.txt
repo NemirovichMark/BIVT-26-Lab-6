@@ -1,0 +1,17 @@
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\bin\Debug\net8.0\Lab6.exe
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\bin\Debug\net8.0\Lab6.deps.json
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\bin\Debug\net8.0\Lab6.runtimeconfig.json
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\bin\Debug\net8.0\Lab6.runtimeconfig.dev.json
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\bin\Debug\net8.0\Lab6.dll
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\bin\Debug\net8.0\Lab6.pdb
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.AssemblyInfoInputs.cache
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.AssemblyInfo.cs
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.csproj.CoreCompileInputs.cache
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.sourcelink.json
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.dll
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\refint\Lab6.dll
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.pdb
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.genruntimeconfig.cache
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\ref\Lab6.dll
+C:\Users\stasb\source\repos\BIVT-26-Lab-6xd\Lab6\obj\Debug\net8.0\Lab6.csproj.Up2Date
