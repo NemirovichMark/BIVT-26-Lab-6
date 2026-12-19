@@ -86,7 +86,7 @@ namespace Lab6
                         }
                     }
 
-                    // Only decimal numbers are counted.
+                    // decimal
                     if (isDecimal)
                         numbers.Add(text.Substring(start, i - start));
                 }
