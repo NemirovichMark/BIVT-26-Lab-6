@@ -113,7 +113,7 @@ namespace Lab6
 
             var tokens = Regex.Split(text, @"(\s+)");
             var sb = new StringBuilder();
-            bool pendingSentenceEnd = false;
+            bool preserveSpaceBeforeEndPunct = false;
 
             for (int i = 0; i < tokens.Length; i++)
             {
@@ -133,35 +133,36 @@ namespace Lab6
 
                 if (hasWord && core.Contains(sequence, StringComparison.Ordinal))
                 {
-                    char? sentenceEnd = tok.LastOrDefault(IsSentenceEnd);
+                    char? sentenceEnd = null;
+                    foreach (char c in tok)
+                    {
+                        if (IsSentenceEnd(c))
+                            sentenceEnd = c;
+                    }
+
                     if (sb.Length > 0 && sb[sb.Length - 1] == ' ')
                         sb.Length--;
-                
-                    if (sentenceEnd.HasValue && sentenceEnd.Value != '\0')
+
+                    if (sentenceEnd.HasValue)
                     {
                         if (sb.Length > 0)
                             sb.Append(' ');
                         sb.Append(sentenceEnd.Value);
+                        preserveSpaceBeforeEndPunct = true;
                     }
                     continue;
                 }
 
-                string cleaned = tok;
-                if (pendingSentenceEnd)
-                {
-                    cleaned = Regex.Replace(cleaned, @"^[^\p{L}\p{N}]+", "");
-                    pendingSentenceEnd = false;
-                }
-
-                if (cleaned.Length > 0)
-                {
-                    if (sb.Length > 0 && sb[sb.Length - 1] != ' ')
-                        sb.Append(' ');
-                    sb.Append(cleaned);
-                }
+                if (sb.Length > 0 && sb[sb.Length - 1] != ' ')
+                    sb.Append(' ');
+                sb.Append(tok);
             }
 
-            answer = Regex.Replace(sb.ToString(), @"\s+([.!?])", "$1").Trim();
+            string result = sb.ToString().Trim();
+            if (!preserveSpaceBeforeEndPunct)
+                result = Regex.Replace(result, @"\s+([.!?])", "$1");
+
+            answer = result;
             // end
 
             return answer;
