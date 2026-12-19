@@ -8,6 +8,13 @@ namespace Lab6
     public class White
     {
         #region place for your methods (2+)
+        public int ConvertCharToInt(char digit)
+        {
+            if (digit < '0' || digit > '9')
+                throw new ArgumentException($"Символ '{digit}' не является цифрой.", nameof(digit));
+
+            return digit - '0';
+        }
         public string[] GetWords(string text)
         {
             if (string.IsNullOrEmpty(text))
@@ -57,7 +64,11 @@ namespace Lab6
                 char c = text[i];
                 current.Append(c);
 
-                if (c == '.' || c == '!' || c == '?')
+                bool isDecimalDot = c == '.' &&
+                                    i > 0 && i + 1 < text.Length &&
+                                    char.IsDigit(text[i - 1]) && char.IsDigit(text[i + 1]);
+
+                if (!isDecimalDot && (c == '.' || c == '!' || c == '?'))
                 {
                     string s = current.ToString().Trim();
                     if (s.Length > 0)
@@ -71,14 +82,6 @@ namespace Lab6
                 sentences.Add(tail);
 
             return sentences.ToArray();
-        }
-
-        public int ConvertCharToInt(char digit)
-        {
-            if (digit < '0' || digit > '9')
-                throw new ArgumentException($"Символ '{digit}' не является цифрой.", nameof(digit));
-
-            return digit - '0';
         }
 
         private int CountPunctuation(string text)
