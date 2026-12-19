@@ -67,7 +67,7 @@ namespace Lab6
             
             // code here
             if (text == null || lineSize <= 0)
-                return Array.Empty<string>();
+                return null;
 
             var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             var lines = new List<string>();
@@ -106,7 +106,7 @@ namespace Lab6
             
             // code here
             if (string.IsNullOrEmpty(text))
-                return string.Empty;
+                return null;
 
             if (string.IsNullOrEmpty(sequence))
                 return text.Trim();
@@ -175,7 +175,7 @@ namespace Lab6
             // code here
             var words = GetWords(text);
             if (words.Length == 0)
-                return Array.Empty<(char, double)>();
+                return null;
 
             var counts = new Dictionary<char, int>();
             int total = 0;
@@ -191,7 +191,7 @@ namespace Lab6
             }
 
             if (total == 0)
-                return Array.Empty<(char, double)>();
+                return null;
 
             answer = counts
                 .Select(kvp => (kvp.Key, (double)kvp.Value / total))
@@ -208,6 +208,9 @@ namespace Lab6
             int answer = 0;
             
             // code here
+            if (string.IsNullOrEmpty(text))
+                return 0;
+
             var numbers = GetNumbers(text);
             int sum = 0;
             foreach (var num in numbers)
@@ -226,9 +229,9 @@ namespace Lab6
             words = null;
 
             // code here
-            if (symbols == null)
+            if (symbols == null || symbols.Length == 0)
             {
-                words = Array.Empty<string[]>();
+                words = null;
                 return 0;
             }
 
