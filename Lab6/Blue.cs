@@ -133,14 +133,16 @@ namespace Lab6
 
                 if (hasWord && core.Contains(sequence, StringComparison.Ordinal))
                 {
-                    foreach (char c in tok)
-                    {
-                        if (IsSentenceEnd(c))
-                            pendingSentenceEnd = true;
-                    }
-
+                    char? sentenceEnd = tok.LastOrDefault(IsSentenceEnd);
                     if (sb.Length > 0 && sb[sb.Length - 1] == ' ')
                         sb.Length--;
+                
+                    if (sentenceEnd.HasValue && sentenceEnd.Value != '\0')
+                    {
+                        if (sb.Length > 0)
+                            sb.Append(' ');
+                        sb.Append(sentenceEnd.Value);
+                    }
                     continue;
                 }
 
