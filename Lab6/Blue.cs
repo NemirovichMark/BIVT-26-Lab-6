@@ -169,6 +169,7 @@ namespace Lab6
             for (int i = 0; i < a.Length; i++)
             {
                 if (a[i].Contains(sequence))
+                    
                 {
                     string e = "";
                     for (int j = 0; j < a[i].Length; j++)
