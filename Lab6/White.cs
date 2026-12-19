@@ -233,18 +233,7 @@ namespace Lab6
                         token.Clear();
                     }
 
-                    if (c == '.' &&
-                        i > 0 &&
-                        i < text.Length - 1 &&
-                        char.IsDigit(text[i - 1]) &&
-                        char.IsDigit(text[i + 1]))
-                    {
-                        result.Append(',');
-                    }
-                    else
-                    {
-                        result.Append(c);
-                    }
+                    result.Append(c);
                 }
             }
 
