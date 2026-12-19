@@ -251,9 +251,18 @@ namespace Lab6
 
                 if (symbols[i] != null)
                 {
-                    foreach (char c in symbols[i])
+                    for (int j = 0; j < symbols[i].Length; j++)
                     {
+                        char c = symbols[i][j];
                         sentence += c;
+
+                        if (c == '.' && j > 0 &&
+                            j + 1 < symbols[i].Length &&
+                            char.IsDigit(symbols[i][j - 1]) &&
+                            char.IsDigit(symbols[i][j + 1]))
+                        {
+                            continue;
+                        }
 
                         if (c == '.' || c == '!' || c == '?')
                         {
@@ -277,7 +286,6 @@ namespace Lab6
             }
 
             answer = (max, (double)total / symbols.Length);
-
             // end
 
             return answer;
