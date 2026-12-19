@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace Lab6
@@ -42,7 +41,9 @@ namespace Lab6
 
         private string[] GetWords(string text)
         {
-            List<string> words = new List<string>();
+            // Максимальное количество слов не может быть больше длины текста.
+            string[] words = new string[text.Length];
+            int wordCount = 0;
             StringBuilder token = new StringBuilder();
 
             foreach (char c in text)
@@ -51,17 +52,14 @@ namespace Lab6
                 {
                     token.Append(c);
                 }
-                else
+                else if (token.Length > 0)
                 {
-                    if (token.Length > 0)
-                    {
-                        string value = token.ToString();
+                    string value = token.ToString();
 
-                        if (IsWord(value))
-                            words.Add(value);
+                    if (IsWord(value))
+                        words[wordCount++] = value;
 
-                        token.Clear();
-                    }
+                    token.Clear();
                 }
             }
 
@@ -70,10 +68,11 @@ namespace Lab6
                 string value = token.ToString();
 
                 if (IsWord(value))
-                    words.Add(value);
+                    words[wordCount++] = value;
             }
 
-            return words.ToArray();
+            Array.Resize(ref words, wordCount);
+            return words;
         }
 
         private int CountSentences(string text)
@@ -151,15 +150,31 @@ namespace Lab6
 
         private char[] GetDistinctLetters(char[] symbols)
         {
-            List<char> result = new List<char>();
+            char[] result = new char[symbols.Length];
+            int count = 0;
 
             foreach (char c in symbols)
             {
-                if (char.IsLetter(c) && !result.Contains(c))
-                    result.Add(c);
+                if (!char.IsLetter(c))
+                    continue;
+
+                bool alreadyExists = false;
+
+                for (int i = 0; i < count; i++)
+                {
+                    if (result[i] == c)
+                    {
+                        alreadyExists = true;
+                        break;
+                    }
+                }
+
+                if (!alreadyExists)
+                    result[count++] = c;
             }
 
-            return result.ToArray();
+            Array.Resize(ref result, count);
+            return result;
         }
 
         #endregion
