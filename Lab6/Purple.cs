@@ -103,7 +103,7 @@ namespace Lab6
             return res;
         }
 
-        private string FindPair(string text, char[] codes)
+        private string[] FindTopPairs(string text, int n)
         {
             string[] pairs = new string[0];
             int[] cnt = new int[0];
@@ -113,9 +113,7 @@ namespace Lab6
                 char c1 = text[i];
                 char c2 = text[i + 1];
 
-                if (char.IsLetter(c1) && char.IsLetter(c2) &&
-                    Array.IndexOf(codes, c1) == -1 &&
-                    Array.IndexOf(codes, c2) == -1)
+                if (char.IsLetter(c1) && char.IsLetter(c2))
                 {
                     string p = text.Substring(i, 2);
                     int idx = Array.IndexOf(pairs, p);
@@ -133,21 +131,28 @@ namespace Lab6
                 }
             }
 
-            if (pairs.Length == 0)
+            int k = n;
+            if (k > pairs.Length)
             {
-                return null;
+                k = pairs.Length;
             }
 
-            int max = 0;
-            for (int i = 1; i < cnt.Length; i++)
+            string[] res = new string[k];
+            for (int i = 0; i < k; i++)
             {
-                if (cnt[i] > cnt[max])
+                int max = 0;
+                for (int j = 1; j < cnt.Length; j++)
                 {
-                    max = i;
+                    if (cnt[j] > cnt[max])
+                    {
+                        max = j;
+                    }
                 }
+                res[i] = pairs[max];
+                cnt[max] = -1;
             }
 
-            return pairs[max];
+            return res;
         }
 
         public string[] GetWords(string text)
@@ -162,21 +167,26 @@ namespace Lab6
 
             while (i < text.Length)
             {
-                if (IsWordChar(text[i]))
+                if (IsWordChar(text[i]) || char.IsDigit(text[i]))
                 {
                     int x = i;
-                    bool flag = false;
+                    bool hasLetter = false;
+                    bool hasDigit = false;
 
-                    while (i < text.Length && IsWordChar(text[i]))
+                    while (i < text.Length && (IsWordChar(text[i]) || char.IsDigit(text[i])))
                     {
                         if (char.IsLetter(text[i]))
                         {
-                            flag = true;
+                            hasLetter = true;
+                        }
+                        if (char.IsDigit(text[i]))
+                        {
+                            hasDigit = true;
                         }
                         i++;
                     }
 
-                    if (flag)
+                    if (hasLetter && !hasDigit)
                     {
                         string word = text.Substring(x, i - x);
                         Array.Resize(ref words, words.Length + 1);
@@ -312,25 +322,32 @@ namespace Lab6
 
             while (i < answer.Length)
             {
-                if (IsWordChar(answer[i]))
+                if (IsWordChar(answer[i]) || char.IsDigit(answer[i]))
                 {
                     int x = i;
-                    while (i < answer.Length && IsWordChar(answer[i]))
+                    bool hasDigit = false;
+                    while (i < answer.Length && (IsWordChar(answer[i]) || char.IsDigit(answer[i])))
                     {
+                        if (char.IsDigit(answer[i]))
+                        {
+                            hasDigit = true;
+                        }
                         i++;
                     }
-                    int y = i - 1;
 
-                    while (x < y && !char.IsLetter(answer[x]))
+                    if (!hasDigit)
                     {
-                        x++;
+                        int y = i - 1;
+                        while (x < y && !char.IsLetter(answer[x]))
+                        {
+                            x++;
+                        }
+                        while (y > x && !char.IsLetter(answer[y]))
+                        {
+                            y--;
+                        }
+                        answer = Reverse(answer, x, y);
                     }
-                    while (y > x && !char.IsLetter(answer[y]))
-                    {
-                        y--;
-                    }
-
-                    answer = Reverse(answer, x, y);
                 }
                 else
                 {
@@ -376,7 +393,7 @@ namespace Lab6
             }
 
             Array.Resize(ref answer, answer.Length + 1);
-            answer[answer.Length - 1] = AddSpaces(line, lineSize);
+            answer[answer.Length - 1] = line;
             // end
 
             return answer;
@@ -402,25 +419,13 @@ namespace Lab6
             }
 
             char[] codes = GetUnmatchedCodes(text, n);
-            table = new (string, char)[codes.Length];
-            int k = 0;
+            string[] pairs = FindTopPairs(text, codes.Length);
+            table = new (string, char)[pairs.Length];
 
-            for (int i = 0; i < codes.Length; i++)
+            for (int i = 0; i < pairs.Length; i++)
             {
-                string p = FindPair(answer, codes);
-                if (p == null)
-                {
-                    break;
-                }
-
-                answer = answer.Replace(p, codes[i].ToString());
-                table[k] = (p, codes[i]);
-                k++;
-            }
-
-            if (k < table.Length)
-            {
-                Array.Resize(ref table, k);
+                answer = answer.Replace(pairs[i], codes[i].ToString());
+                table[i] = (pairs[i], codes[i]);
             }
             // end
 
