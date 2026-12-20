@@ -164,7 +164,6 @@ namespace Lab6
                 char c = rawText[i];
                 if (c == '.' || c == '!' || c == '?')
                 {
-                    // Проверяем, не является ли точка десятичным разделителем внутри числа (например, 1.6)
                     bool isDecimalPoint = c == '.' &&
                                           i > 0 && i + 1 < rawText.Length &&
                                           char.IsDigit(rawText[i - 1]) && char.IsDigit(rawText[i + 1]);
@@ -285,10 +284,9 @@ namespace Lab6
             }
 
             Array.Resize(ref lines, lineCount);
-            return lines;
             // end
 
-            //return answer;
+            return lines;
         }
         public string Task3(string text, int n, out (string, char)[] table)
         {
