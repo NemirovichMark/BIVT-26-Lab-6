@@ -91,10 +91,10 @@ namespace Lab6
             return Math.Max(word.Count(c => "аеёиоуыэюяaeiouy".Contains(char.ToLowerInvariant(c))), 1);
         }
 
-        public string RestoreText(char[] symbols)
+       public string RestoreText(char[] symbols)
         {
             return string.Join("\r\n",
-                Regex.Matches(new string(symbols), @"[^.!?]*[.!?]+|[^.!?]+")
+                Regex.Matches(new string(symbols), @"(?:[^.!?]|(?<=\d)\.(?=\d))*[.!?]+|(?:[^.!?]|(?<=\d)\.(?=\d))+")
                      .Cast<Match>()
                      .Select(m => m.Value.Trim())
                      .Where(s => s.Length > 0));
