@@ -1,0 +1,113 @@
+2026-12-16T19:28:23.2191515+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 2.5.3+0b1d8b5f7b2186835e2cf26292f3478f7cca087e
+2026-12-16T19:28:23.2198871+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-12-16T19:28:23.2206300+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-12-16T19:28:23.2206319+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 19:28:23.202
+2026-12-16T19:28:23.2207154+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 20548
+2026-12-16T19:28:23.2207710+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 8.0.31
+2026-12-16T19:28:23.2207751+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.31\System.Private.CoreLib.dll
+2026-12-16T19:28:23.2207826+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-12-16T19:28:23.2208124+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: C:\Users\Artem\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0\Lab6test.dll
+2026-12-16T19:28:23.2208171+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory C:\Users\Artem\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0\Log --results-directory C:\Users\Artem\source\repos\BIVT-26-Lab-6\Lab6\TestResults --client-port 50649'
+2026-12-16T19:28:23.2215253+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-12-16T19:28:23.2401030+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-12-16T19:28:23.2463591+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable: 
+2026-12-16T19:28:23.4033816+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: 'MSTestExtension' Version: '4.5.3' DisplayName: 'MSTest' Description: 'Платформа MSTest для Microsoft Testing Platform.'
+2026-12-16T19:28:23.4199969+00:00 mstest-trace INFORMATION DesktopTestSourceHost.GetResolutionPaths(): Not running in portable mode
+2026-12-16T19:28:23.4202793+00:00 mstest-trace INFORMATION DesktopTestSourceHost.SetupHost(): Creating assembly resolver with resolution paths C:\Users\Artem\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0.
+2026-12-16T19:28:23.4547143+00:00 mstest-trace INFORMATION MSTestDiscoverer: Found 96 tests from source C:\Users\Artem\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0\Lab6test.dll
+2026-12-16T19:28:23.4615997+00:00 mstest-trace INFORMATION DesktopTestSourceHost.GetResolutionPaths(): Not running in portable mode
+2026-12-16T19:28:23.4617032+00:00 mstest-trace INFORMATION DesktopTestSourceHost.SetupHost(): Creating assembly resolver with resolution paths C:\Users\Artem\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0.
+2026-12-16T19:28:23.4617162+00:00 mstest-trace INFORMATION Created unit-test runner C:\Users\Artem\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0\Lab6test.dll
+2026-12-16T19:28:23.4740540+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5055600+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5080781+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5086865+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5087284+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5088351+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5088480+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5089391+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5089538+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5090366+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5090448+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5091126+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5091336+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5097169+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5097441+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5099386+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5099640+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5100409+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5100549+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5101171+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5101266+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5101904+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5101990+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5102545+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5103604+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5116468+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5116751+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5118927+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5119167+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5120042+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5121371+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5122416+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5122605+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5123415+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5123506+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5124183+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5124284+00:00 mstest-trace INFORMATION Executing test Test04
+2026-12-16T19:28:23.5126968+00:00 mstest-trace INFORMATION Executed test Test04
+2026-12-16T19:28:23.5127196+00:00 mstest-trace INFORMATION Executing test Test04
+2026-12-16T19:28:23.5129117+00:00 mstest-trace INFORMATION Executed test Test04
+2026-12-16T19:28:23.5129338+00:00 mstest-trace INFORMATION Executing test Test04
+2026-12-16T19:28:23.5129483+00:00 mstest-trace INFORMATION Executed test Test04
+2026-12-16T19:28:23.5130170+00:00 mstest-trace INFORMATION Executing test Test04
+2026-12-16T19:28:23.5130296+00:00 mstest-trace INFORMATION Executed test Test04
+2026-12-16T19:28:23.5130373+00:00 mstest-trace INFORMATION Executing test Test04
+2026-12-16T19:28:23.5131044+00:00 mstest-trace INFORMATION Executed test Test04
+2026-12-16T19:28:23.5131184+00:00 mstest-trace INFORMATION Executing test Test04
+2026-12-16T19:28:23.5131249+00:00 mstest-trace INFORMATION Executed test Test04
+2026-12-16T19:28:23.5131347+00:00 mstest-trace INFORMATION Executing test Test05
+2026-12-16T19:28:23.5144638+00:00 mstest-trace INFORMATION Executed test Test05
+2026-12-16T19:28:23.5145042+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5211485+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5211832+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5213788+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5214024+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5214469+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5214588+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5214811+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5214874+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5215105+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5215186+00:00 mstest-trace INFORMATION Executing test Test01
+2026-12-16T19:28:23.5215377+00:00 mstest-trace INFORMATION Executed test Test01
+2026-12-16T19:28:23.5215481+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5228244+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5228540+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5232383+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5232573+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5234052+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5234156+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5236496+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5236617+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5238734+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5238820+00:00 mstest-trace INFORMATION Executing test Test02
+2026-12-16T19:28:23.5240129+00:00 mstest-trace INFORMATION Executed test Test02
+2026-12-16T19:28:23.5240237+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5242561+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5242742+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5243959+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5244159+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5244408+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5244557+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5244813+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5244874+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5245151+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5245243+00:00 mstest-trace INFORMATION Executing test Test03
+2026-12-16T19:28:23.5245454+00:00 mstest-trace INFORMATION Executed test Test03
+2026-12-16T19:28:23.5245523+00:00 mstest-trace INFORMATION Executing test Test04
+2026-12-16T19:28:23.5248999+00:00 mstest-trace INFORMATION Executed test Test04
+2026-12-16T19:28:23.5249170+00:00 mstest-trace INFORMATION Executing test Test04
+2026-12-16T19:28:23.5251149+00:00 mstest-trace INFORMATION Executed test Test04
+2026-12-16T19:28:23.5251341+00:00 mstest-trace INFORMATION Executing test Test05
+2026-12-16T19:28:23.5256835+00:00 mstest-trace INFORMATION Executed test Test05
+2026-12-16T19:28:23.5257162+00:00 mstest-trace INFORMATION Executing test Test01
