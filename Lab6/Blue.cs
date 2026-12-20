@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Specialized;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -67,7 +67,8 @@ namespace Lab6
             if (playerSymbols == null || playerSymbols.Length == 0)
                 return new string[0];
 
-            List<string> playerWords = new List<string>();
+            string[] tempWords = new string[playerSymbols.Length / 2 + 1];
+            int wordCount = 0;
             StringBuilder currentWord = new StringBuilder();
 
             foreach (char ch in playerSymbols)
@@ -80,7 +81,7 @@ namespace Lab6
                 {
                     if (currentWord.Length > 0)
                     {
-                        playerWords.Add(currentWord.ToString());
+                        tempWords[wordCount++] = currentWord.ToString();
                         currentWord.Clear();
                     }
                 }
@@ -88,14 +89,16 @@ namespace Lab6
 
             if (currentWord.Length > 0)
             {
-                playerWords.Add(currentWord.ToString());
+                tempWords[wordCount++] = currentWord.ToString();
             }
 
-            return playerWords.ToArray();
+            Array.Resize(ref tempWords, wordCount);
+            return tempWords;
+
         }
 
-        
-        
+
+
 
 
         public string[] Task1(string text, int lineSize)
@@ -110,7 +113,8 @@ namespace Lab6
                 separators = new char[] { ' ' };
 
             string[] words = text.Split(separators, StringSplitOptions.RemoveEmptyEntries);
-            List<string> lines = new List<string>();
+            string[] tempLines = new string[words.Length];
+            int lineCount = 0;
             StringBuilder currentLine = new StringBuilder();
 
             foreach (string word in words)
@@ -125,16 +129,17 @@ namespace Lab6
                 }
                 else
                 {
-                    lines.Add(currentLine.ToString());
+                    tempLines[lineCount++] = currentLine.ToString();
                     currentLine.Clear();
                     currentLine.Append(word);
                 }
             }
 
             if (currentLine.Length > 0)
-                lines.Add(currentLine.ToString());
+                tempLines[lineCount++] = currentLine.ToString();
 
-            answer = lines.ToArray();
+            Array.Resize(ref tempLines, lineCount);
+            answer = tempLines;
 
             // end
 
