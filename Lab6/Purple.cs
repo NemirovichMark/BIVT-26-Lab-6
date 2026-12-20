@@ -107,6 +107,51 @@ namespace Lab6
             return pairs;
         }
 
+        public string GetText(char[] a)
+        {
+            StringBuilder s = new StringBuilder();
+            string digits = "0123456789";
+            bool end = false;
+            bool quotes = false;
+
+            for (int i = 0; i < a.Length; i++)
+            {
+                char c = a[i];
+                if (end)
+                {
+                    if (string.IsNullOrWhiteSpace(new string(c, 1)))
+                    {
+                        continue;
+                    }
+
+                    if (!".!?»”)]".Contains(c) && !(c == '"' && quotes))
+                    {
+                        s.AppendLine();
+                        end = false;
+                    }
+                }
+
+                s.Append(c);
+                if (c == '"')
+                {
+                    quotes = !quotes;
+                }
+
+                if (c == '.' && i > 0 && i < a.Length - 1 &&
+                    digits.Contains(a[i - 1]) && digits.Contains(a[i + 1]))
+                {
+                    continue;
+                }
+
+                if (".!?".Contains(c))
+                {
+                    end = true;
+                }
+            }
+
+            return s.ToString();
+        }
+
         #endregion
 
         public string Task1(string text)
@@ -173,7 +218,7 @@ namespace Lab6
             for (int i = 0; i < pairs.Length; i++)
             {
                 table[i] = (pairs[i], codes[i]);
-                answer = answer.Replace(pairs[i], codes[i].ToString());
+                answer = answer.Replace(pairs[i], new string(codes[i], 1));
             }
             // end
 
@@ -238,8 +283,7 @@ namespace Lab6
 
             for (int i = 0; i < n; i++)
             {
-                string s = new string(symbols[i]);
-                texts[i] = Regex.Replace(s, @"(?<=[.!?])(\s+(?=\S)|(?=\p{L}))", Environment.NewLine);
+                texts[i] = GetText(symbols[i]);
 
                 if (words[i] == null)
                 {
@@ -247,7 +291,7 @@ namespace Lab6
                 }
 
                 string[] old = words[i].Select(x => x.ToLower()).Distinct().ToArray();
-                string[] a = GetWords(s.ToLower());
+                string[] a = GetWords(texts[i].ToLower());
                 words[i] = old.Union(a).ToArray();
                 answer += words[i].Length - old.Length;
             }
