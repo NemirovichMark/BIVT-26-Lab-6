@@ -203,9 +203,15 @@ namespace Lab6
                 string sentence = "";
                 int size = 0;
 
-                foreach (char c in symbols[i])
+                for (int j = 0; j < symbols[i].Length; j++)
                 {
+                    char c = symbols[i][j];
                     sentence += c;
+
+                    if (c == '.' && j > 0 && j < symbols[i].Length - 1 &&
+                        char.IsDigit(symbols[i][j - 1]) && char.IsDigit(symbols[i][j + 1]))
+                        continue;
+
                     if (c == '.' || c == '!' || c == '?')
                     {
                         sentence = sentence.Trim();
