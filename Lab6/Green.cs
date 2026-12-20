@@ -17,31 +17,41 @@ namespace Lab6
 
             string[] words = new string[text.Length];
             int count = 0;
-            StringBuilder token = new StringBuilder();
+            string token = string.Empty;
 
             foreach (char symbol in text)
             {
                 if (char.IsLetter(symbol) || char.IsDigit(symbol) || symbol == '-' || symbol == '\'')
                 {
-                    token.Append(symbol);
+                    token += symbol;
                 }
                 else
                 {
-                    AddWordIfValid(words, ref count, token);
-                    token.Clear();
+                    if (IsValidWord(token))
+                    {
+                        words[count] = token;
+                        count++;
+                    }
+
+                    token = string.Empty;
                 }
             }
 
-            AddWordIfValid(words, ref count, token);
+            if (IsValidWord(token))
+            {
+                words[count] = token;
+                count++;
+            }
+
             Array.Resize(ref words, count);
             return words;
         }
 
-        private static void AddWordIfValid(string[] words, ref int count, StringBuilder token)
+        private static bool IsValidWord(string token)
         {
             if (token.Length == 0)
             {
-                return;
+                return false;
             }
 
             bool hasLetter = false;
@@ -50,7 +60,7 @@ namespace Lab6
                 char symbol = token[i];
                 if (char.IsDigit(symbol))
                 {
-                    return;
+                    return false;
                 }
 
                 if (char.IsLetter(symbol))
@@ -59,11 +69,7 @@ namespace Lab6
                 }
             }
 
-            if (hasLetter)
-            {
-                words[count] = token.ToString();
-                count++;
-            }
+            return hasLetter;
         }
 
         private static int LetterKey(char symbol)
@@ -133,6 +139,7 @@ namespace Lab6
             {
                 char symbol = text[i];
 
+                // A point between two digits is a decimal separator, not the end of a sentence.
                 if (symbol == '.' && i > 0 && i + 1 < text.Length
                     && char.IsDigit(text[i - 1]) && char.IsDigit(text[i + 1]))
                 {
