@@ -98,7 +98,13 @@ namespace Lab6
             while (i < raw.Length)
             {
                 sb.Append(raw[i]);
-                if (raw[i] == '.' || raw[i] == '!' || raw[i] == '?')
+                bool isNum = raw[i] == '.'
+                    && i > 0
+                    && i + 1 < raw.Length
+                    && char.IsDigit(raw[i - 1])
+                    && char.IsDigit(raw[i + 1]);
+
+                if ((raw[i] == '.' || raw[i] == '!' || raw[i] == '?') && !isNum)
                 {
                     int nx = i + 1;
                     while (nx < raw.Length && raw[nx] == ' ')
