@@ -11,12 +11,13 @@ namespace Lab6
 
         public string[] GetWords(string text)
         {
-            List<string> words = new List<string>();
+            if (string.IsNullOrEmpty(text))
+                return new string[0];
+
+            string[] words = new string[text.Length];
+            int count = 0;
             string word = "";
             bool hasDigit = false;
-
-            if (string.IsNullOrEmpty(text))
-                return words.ToArray();
 
             for (int i = 0; i < text.Length; i++)
             {
@@ -39,7 +40,10 @@ namespace Lab6
                 else
                 {
                     if (word.Length > 0 && !hasDigit)
-                        words.Add(word);
+                    {
+                        words[count] = word;
+                        count++;
+                    }
 
                     word = "";
                     hasDigit = false;
@@ -47,9 +51,14 @@ namespace Lab6
             }
 
             if (word.Length > 0 && !hasDigit)
-                words.Add(word);
+            {
+                words[count] = word;
+                count++;
+            }
 
-            return words.ToArray();
+            Array.Resize(ref words, count);
+
+            return words;
         }
         public int CompareStrings(string str1, string str2)
         {
@@ -83,11 +92,13 @@ namespace Lab6
 
             // code here
             if (string.IsNullOrEmpty(text))
-                return null;
+                return answer;
 
             string alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
+
             int[] counts = new int[alphabet.Length];
             int total = 0;
+            int count = 0;
 
             text = text.ToLowerInvariant();
 
@@ -102,17 +113,20 @@ namespace Lab6
                     counts[index]++;
             }
 
-            List<(char, double)> result = new List<(char, double)>();
+            answer = new (char, double)[alphabet.Length];
 
             for (int i = 0; i < alphabet.Length; i++)
             {
                 if (counts[i] > 0)
                 {
-                    result.Add((alphabet[i], (double)counts[i] / total));
+                    answer[count] = (alphabet[i], (double)counts[i] / total);
+                    count++;
                 }
             }
 
-            return result.ToArray();
+            Array.Resize(ref answer, count);
+
+            // end
             // end
 
             return answer;
@@ -127,18 +141,29 @@ namespace Lab6
 
             string[] words = GetWords(text.ToLowerInvariant());
 
-            List<char> letters = new List<char>();
-            List<int> counts = new List<int>();
+            char[] letters = new char[words.Length];
+            int[] counts = new int[words.Length];
+            int count = 0;
 
             foreach (string word in words)
             {
                 char first = word[0];
-                int index = letters.IndexOf(first);
+                int index = -1;
+
+                for (int i = 0; i < count; i++)
+                {
+                    if (letters[i] == first)
+                    {
+                        index = i;
+                        break;
+                    }
+                }
 
                 if (index == -1)
                 {
-                    letters.Add(first);
-                    counts.Add(1);
+                    letters[count] = first;
+                    counts[count] = 1;
+                    count++;
                 }
                 else
                 {
@@ -146,9 +171,9 @@ namespace Lab6
                 }
             }
 
-            for (int i = 0; i < letters.Count; i++)
+            for (int i = 0; i < count; i++)
             {
-                for (int j = i + 1; j < letters.Count; j++)
+                for (int j = i + 1; j < count; j++)
                 {
                     if (counts[j] > counts[i] ||
                         (counts[j] == counts[i] && letters[j] < letters[i]))
@@ -164,7 +189,8 @@ namespace Lab6
                 }
             }
 
-            answer = letters.ToArray();
+            Array.Resize(ref letters, count);
+            answer = letters;
 
             // end
 
@@ -181,17 +207,34 @@ namespace Lab6
                 return answer;
 
             string[] words = GetWords(text);
-            List<string> result = new List<string>();
+            answer = new string[words.Length];
+            int count = 0;
 
             foreach (string word in words)
             {
-                if (word.Contains(sequence) && !result.Contains(word))
+                if (word.Contains(sequence))
                 {
-                    result.Add(word);
+                    bool exists = false;
+
+                    for (int i = 0; i < count; i++)
+                    {
+                        if (answer[i] == word)
+                        {
+                            exists = true;
+                            break;
+                        }
+                    }
+
+                    if (!exists)
+                    {
+                        answer[count] = word;
+                        count++;
+                    }
                 }
             }
 
-            answer = result.ToArray();
+            Array.Resize(ref answer, count);
+
 
             // end
 
@@ -246,39 +289,46 @@ namespace Lab6
 
             for (int i = 0; i < symbols.Length; i++)
             {
-                List<string> result = new List<string>();
+                if (symbols[i] == null)
+                {
+                    sentences[i] = new string[0];
+                    continue;
+                }
+
+                string[] result = new string[symbols[i].Length];
+                int count = 0;
                 string sentence = "";
 
-                if (symbols[i] != null)
+                for (int j = 0; j < symbols[i].Length; j++)
                 {
-                    for (int j = 0; j < symbols[i].Length; j++)
+                    char c = symbols[i][j];
+                    sentence += c;
+
+                    if (c == '.' && j > 0 &&
+                        j + 1 < symbols[i].Length &&
+                        char.IsDigit(symbols[i][j - 1]) &&
+                        char.IsDigit(symbols[i][j + 1]))
                     {
-                        char c = symbols[i][j];
-                        sentence += c;
+                        continue;
+                    }
 
-                        if (c == '.' && j > 0 &&
-                            j + 1 < symbols[i].Length &&
-                            char.IsDigit(symbols[i][j - 1]) &&
-                            char.IsDigit(symbols[i][j + 1]))
+                    if (c == '.' || c == '!' || c == '?')
+                    {
+                        sentence = sentence.Trim();
+
+                        if (sentence.Length > 0)
                         {
-                            continue;
+                            result[count] = sentence;
+                            count++;
                         }
 
-                        if (c == '.' || c == '!' || c == '?')
-                        {
-                            sentence = sentence.Trim();
-
-                            if (sentence.Length > 0)
-                                result.Add(sentence);
-
-                            sentence = "";
-                        }
+                        sentence = "";
                     }
                 }
 
-                sentences[i] = result.ToArray();
+                Array.Resize(ref result, count);
 
-                int count = result.Count;
+                sentences[i] = result;
                 total += count;
 
                 if (count > max)
