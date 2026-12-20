@@ -1,0 +1,15 @@
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6.deps.json
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6.runtimeconfig.json
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6.dll
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6.pdb
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.AssemblyInfoInputs.cache
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.AssemblyInfo.cs
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.csproj.CoreCompileInputs.cache
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.sourcelink.json
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.dll
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/refint/Lab6.dll
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.pdb
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.genruntimeconfig.cache
+/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/ref/Lab6.dll

@@ -1,0 +1,172 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6test/Lab6test.csproj": {}
+  },
+  "projects": {
+    "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/Lab6.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/Lab6.csproj",
+        "projectName": "Lab6",
+        "projectPath": "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/Lab6.csproj",
+        "packagesPath": "/Users/mariabakulina/.nuget/packages/",
+        "outputPath": "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/mariabakulina/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.31, 8.0.31]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.osx-arm64",
+              "version": "[8.0.31, 8.0.31]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.31, 8.0.31]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/Users/mariabakulina/.dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6test/Lab6test.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6test/Lab6test.csproj",
+        "projectName": "Lab6test",
+        "projectPath": "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6test/Lab6test.csproj",
+        "packagesPath": "/Users/mariabakulina/.nuget/packages/",
+        "outputPath": "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6test/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/mariabakulina/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/Lab6.csproj": {
+                "projectPath": "/Users/mariabakulina/RiderProjects/BIVT-26-Lab-6/Lab6/Lab6.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "MSTest": {
+              "target": "Package",
+              "version": "[4.5.3, )"
+            },
+            "Microsoft.Testing.Extensions.CodeCoverage": {
+              "target": "Package",
+              "version": "[18.12.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.31, 8.0.31]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.osx-arm64",
+              "version": "[8.0.31, 8.0.31]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.31, 8.0.31]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/Users/mariabakulina/.dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
