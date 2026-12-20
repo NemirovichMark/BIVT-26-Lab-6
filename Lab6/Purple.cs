@@ -172,28 +172,33 @@ namespace Lab6
             string s = new string(symbols);
             string result = "";
             int i = 0;
-
+        
             while (i < s.Length)
             {
                 char c = s[i];
-
+        
                 if (IsEnd(c))
                 {
-                    result += c;
-                    i++;
-
-                    while (i < s.Length && IsEnd(s[i]))
+                    int j = i;
+                    while (j < s.Length && IsEnd(s[j]))
                     {
-                        result += s[i];
-                        i++;
+                        j++;
                     }
-
-                    while (i < s.Length && s[i] == ' ')
+        
+                    bool isSentenceEnd = (j == s.Length) || s[j] == ' ';
+        
+                    result += s.Substring(i, j - i);
+                    i = j;
+        
+                    if (isSentenceEnd)
                     {
-                        i++;
+                        while (i < s.Length && s[i] == ' ')
+                        {
+                            i++;
+                        }
+        
+                        if (i < s.Length) result += "\r\n";
                     }
-
-                    if (i < s.Length) result += "\r\n";
                 }
                 else
                 {
@@ -201,7 +206,7 @@ namespace Lab6
                     i++;
                 }
             }
-
+        
             return result.Trim();
         }
 
