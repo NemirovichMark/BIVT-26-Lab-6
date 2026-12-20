@@ -259,7 +259,7 @@ namespace Lab6
 
                     if (i + 1 < s.Length)
                     {
-                        res.Append('\n');
+                        res.Append(Environment.NewLine);
                     }
                 }
 
