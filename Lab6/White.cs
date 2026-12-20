@@ -19,18 +19,18 @@ namespace Lab6
         {
             MatchCollection parts = Regex.Matches(text, PartPattern);
             string[] words = new string[parts.Count];
-            int count = 0;
+            int n = 0;
 
             foreach (Match part in parts)
             {
                 if (IsWord(part.Value))
                 {
-                    words[count] = part.Value;
-                    count++;
+                    words[n] = part.Value;
+                    n++;
                 }
             }
 
-            Array.Resize(ref words, count);
+            Array.Resize(ref words, n);
             return words;
         }
 
@@ -43,16 +43,16 @@ namespace Lab6
 
         public double Task1(string text)
         {
-            string sentenceText = Regex.Replace(text, @"(?<=\d)\.(?=\d)", "");
-            int sentences = Regex.Matches(sentenceText, @"[.!?]+").Count;
-            if (sentences == 0)
+            string s = Regex.Replace(text, @"(?<=\d)\.(?=\d)", "");
+            int n = Regex.Matches(s, @"[.!?]+").Count;
+            if (n == 0)
                 return 0;
 
             int words = GetWords(text).Length;
             string other = Regex.Replace(text, PartPattern, "");
-            int punctuation = Regex.Matches(other, @"\p{P}").Count;
+            int m = Regex.Matches(other, @"\p{P}").Count;
 
-            return (double)(words + punctuation) / sentences;
+            return (double)(words + m) / n;
         }
 
         public int Task2(string text, int vowels)
@@ -61,11 +61,11 @@ namespace Lab6
 
             foreach (string word in GetWords(text))
             {
-                int syllables = Regex.Matches(word, @"[аеёиоуыэюяaeiouy]", RegexOptions.IgnoreCase).Count;
-                if (syllables == 0)
-                    syllables = 1;
+                int n = Regex.Matches(word, @"[аеёиоуыэюяaeiouy]", RegexOptions.IgnoreCase).Count;
+                if (n == 0)
+                    n = 1;
 
-                if (syllables == vowels)
+                if (n == vowels)
                     answer++;
             }
 
@@ -94,10 +94,10 @@ namespace Lab6
         {
             int sum = 0;
 
-            foreach (char symbol in text)
+            foreach (char c in text)
             {
-                if (symbol >= '0' && symbol <= '9')
-                    sum += ConvertCharToInt(symbol);
+                if (c >= '0' && c <= '9')
+                    sum += ConvertCharToInt(c);
             }
 
             return sum;
