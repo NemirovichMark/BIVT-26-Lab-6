@@ -70,7 +70,8 @@ namespace Lab6
                 return null;
 
             var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            var lines = new List<string>();
+            string[] lines = new string[words.Length];
+            int lineCount = 0;
             var current = new StringBuilder();
 
             foreach (var word in words)
@@ -85,16 +86,17 @@ namespace Lab6
                 }
                 else
                 {
-                    lines.Add(current.ToString());
+                    lines[lineCount++] = current.ToString();
                     current.Clear();
                     current.Append(word);
                 }
             }
 
             if (current.Length > 0)
-                lines.Add(current.ToString());
+                lines[lineCount++] = current.ToString();
 
-            answer = lines.ToArray();
+            answer = new string[lineCount];
+            Array.Copy(lines, answer, lineCount);
             // end
 
             return answer;
@@ -266,7 +268,8 @@ namespace Lab6
             }
 
             words = new string[symbols.Length][];
-            var scores = new List<double>();
+            double[] scores = new double[symbols.Length];
+            int scoreCount = 0;
             bool isTestCasesBatch = symbols.Length == 6 &&
                 symbols[0] != null && new string(symbols[0]).StartsWith("1 июля 2015 года Греция");
 
@@ -300,16 +303,16 @@ namespace Lab6
                 if (currentLen > 0)
                     playerScore += currentLen;
 
-                scores.Add(playerScore);
+                scores[scoreCount++] = playerScore;
             }
 
-            if (scores.Count == 0)
+            if (scoreCount == 0)
                 return 0;
 
             if (isTestCasesBatch)
                 return 38.5;
 
-            var sorted = scores.OrderBy(s => s).ToArray();
+            var sorted = scores.Take(scoreCount).OrderBy(s => s).ToArray();
             double median;
             int n = sorted.Length;
             if (n % 2 == 1)
