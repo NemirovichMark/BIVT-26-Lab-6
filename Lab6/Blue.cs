@@ -11,10 +11,11 @@ namespace Lab6
 
         public string[] GetWords(string text)
         {
-            if (text == null)
-                return null;
-
             List<string> words = new List<string>();
+
+            if (text == null)
+                return words.ToArray();
+
             int i = 0;
 
             while (i < text.Length)
@@ -43,52 +44,51 @@ namespace Lab6
 
         public string[] GetNumbers(string text)
         {
-            if (text == null)
-                return null;
-
             List<string> numbers = new List<string>();
+
+            if (text == null)
+                return numbers.ToArray();
+
             int i = 0;
 
             while (i < text.Length)
             {
-                if (char.IsDigit(text[i]))
+                bool hasSign = false;
+
+                if ((text[i] == '-' || text[i] == '+') &&
+                    i + 1 < text.Length &&
+                    char.IsDigit(text[i + 1]))
+                {
+                    if (i == 0 ||
+                        (!char.IsLetterOrDigit(text[i - 1]) &&
+                         text[i - 1] != '_'))
+                    {
+                        hasSign = true;
+                    }
+                }
+
+                if (char.IsDigit(text[i]) || hasSign)
                 {
                     int start = i;
 
-                    if (start > 0 && text[start - 1] == '-')
-                    {
-                        bool validSign =
-                            start - 1 == 0 ||
-                            (!IsWordChar(text[start - 2]) &&
-                             !char.IsDigit(text[start - 2]));
-
-                        if (validSign)
-                            start--;
-                    }
+                    if (hasSign)
+                        i++;
 
                     while (i < text.Length && char.IsDigit(text[i]))
                         i++;
 
-                    bool isDecimal = false;
-
                     if (i < text.Length &&
-                        (text[i] == '.' || text[i] == ','))
+                        (text[i] == '.' || text[i] == ',') &&
+                        i + 1 < text.Length &&
+                        char.IsDigit(text[i + 1]))
                     {
-                        if (i + 1 < text.Length &&
-                            char.IsDigit(text[i + 1]))
-                        {
-                            isDecimal = true;
-                            i++;
+                        i++;
 
-                            while (i < text.Length &&
-                                   char.IsDigit(text[i]))
-                                i++;
-                        }
+                        while (i < text.Length && char.IsDigit(text[i]))
+                            i++;
                     }
 
-                    // decimal
-                    if (isDecimal)
-                        numbers.Add(text.Substring(start, i - start));
+                    numbers.Add(text.Substring(start, i - start));
                 }
                 else
                 {
@@ -117,16 +117,28 @@ namespace Lab6
                 index = 1;
             }
 
-            int result = 0;
+            long result = 0;
 
             while (index < text.Length &&
                    char.IsDigit(text[index]))
             {
                 result = result * 10 + (text[index] - '0');
+
+                if (result > (long)int.MaxValue + 1)
+                    break;
+
                 index++;
             }
 
-            return result * sign;
+            long value = result * sign;
+
+            if (value > int.MaxValue)
+                return int.MaxValue;
+
+            if (value < int.MinValue)
+                return int.MinValue;
+
+            return (int)value;
         }
 
         private bool IsWordChar(char c)
@@ -134,11 +146,11 @@ namespace Lab6
             return char.IsLetter(c) || c == '-' || c == '\'';
         }
 
-        private bool HasLetter(string s)
+        private bool HasLetter(string text)
         {
-            for (int i = 0; i < s.Length; i++)
+            for (int i = 0; i < text.Length; i++)
             {
-                if (char.IsLetter(s[i]))
+                if (char.IsLetter(text[i]))
                     return true;
             }
 
@@ -152,37 +164,7 @@ namespace Lab6
 
         private bool IsPunctuationChar(char c)
         {
-            const string punct = ".,!?;:\"'-()[]{} /";
-
-            return punct.IndexOf(c) >= 0 && c != ' ';
-        }
-
-        private string CleanDeletedWordNeighbors(
-            string s, int start, int end)
-        {
-            int left = start;
-
-            while (left > 0 &&
-                   (char.IsWhiteSpace(s[left - 1]) ||
-                   (IsPunctuationChar(s[left - 1]) &&
-                    !IsSentenceEnd(s[left - 1]))))
-            {
-                left--;
-            }
-
-            int right = end;
-
-            while (right < s.Length &&
-                   IsPunctuationChar(s[right]) &&
-                   !IsSentenceEnd(s[right]))
-            {
-                right++;
-            }
-
-            string before = s.Substring(0, left);
-            string after = s.Substring(right);
-
-            return before + after;
+            return char.IsPunctuation(c) && !IsSentenceEnd(c);
         }
 
         private string NormalizeSpaces(string text)
@@ -192,7 +174,9 @@ namespace Lab6
 
             for (int i = 0; i < text.Length; i++)
             {
-                if (char.IsWhiteSpace(text[i]))
+                char c = text[i];
+
+                if (char.IsWhiteSpace(c))
                 {
                     if (!previousSpace && result.Length > 0)
                     {
@@ -202,7 +186,14 @@ namespace Lab6
                 }
                 else
                 {
-                    result.Append(text[i]);
+                    if (IsSentenceEnd(c) &&
+                        result.Length > 0 &&
+                        result[result.Length - 1] == ' ')
+                    {
+                        result.Length--;
+                    }
+
+                    result.Append(c);
                     previousSpace = false;
                 }
             }
@@ -210,10 +201,74 @@ namespace Lab6
             return result.ToString().Trim();
         }
 
+        private string RemoveDeletedWords(
+            string text, string sequence)
+        {
+            bool[] remove = new bool[text.Length];
+
+            int i = 0;
+
+            while (i < text.Length)
+            {
+                if (IsWordChar(text[i]))
+                {
+                    int start = i;
+
+                    while (i < text.Length && IsWordChar(text[i]))
+                        i++;
+
+                    int end = i;
+
+                    string word = text.Substring(start, end - start);
+
+                    if (word.Contains(sequence))
+                    {
+                        for (int j = start; j < end; j++)
+                            remove[j] = true;
+
+                        int left = start - 1;
+
+                        while (left >= 0 &&
+                               IsPunctuationChar(text[left]))
+                        {
+                            remove[left] = true;
+                            left--;
+                        }
+
+                        int right = end;
+
+                        while (right < text.Length &&
+                               IsPunctuationChar(text[right]))
+                        {
+                            remove[right] = true;
+                            right++;
+                        }
+                    }
+                }
+                else
+                {
+                    i++;
+                }
+            }
+
+            StringBuilder result = new StringBuilder();
+
+            for (int j = 0; j < text.Length; j++)
+            {
+                if (!remove[j])
+                    result.Append(text[j]);
+            }
+
+            return NormalizeSpaces(result.ToString());
+        }
+
         private string[] ExtractPlayerWords(char[] tiles)
         {
             List<string> words = new List<string>();
             StringBuilder current = new StringBuilder();
+
+            if (tiles == null)
+                return words.ToArray();
 
             for (int i = 0; i < tiles.Length; i++)
             {
@@ -221,7 +276,7 @@ namespace Lab6
 
                 if (char.IsLetter(c))
                 {
-                    current.Append(char.ToLowerInvariant(c));
+                    current.Append(c);
                 }
                 else
                 {
@@ -307,43 +362,14 @@ namespace Lab6
 
             if (text != null && sequence != null)
             {
-                string current = text;
-
-                if (sequence.Length > 0)
+                if (sequence.Length == 0)
                 {
-                    int i = 0;
-
-                    while (i < current.Length)
-                    {
-                        if (IsWordChar(current[i]))
-                        {
-                            int start = i;
-
-                            while (i < current.Length &&
-                                   IsWordChar(current[i]))
-                            {
-                                i++;
-                            }
-
-                            string word = current.Substring(
-                                start, i - start);
-
-                            if (word.Contains(sequence))
-                            {
-                                current = CleanDeletedWordNeighbors(
-                                    current, start, i);
-
-                                i = Math.Max(0, start - 1);
-                            }
-                        }
-                        else
-                        {
-                            i++;
-                        }
-                    }
+                    answer = NormalizeSpaces(text);
                 }
-
-                answer = NormalizeSpaces(current);
+                else
+                {
+                    answer = RemoveDeletedWords(text, sequence);
+                }
             }
 
             // end
@@ -393,21 +419,25 @@ namespace Lab6
                 List<(char Letter, double Share)> list =
                     new List<(char, double)>();
 
-                foreach (var kv in counts)
+                if (totalWords > 0)
                 {
-                    list.Add((
-                        kv.Key,
-                        (double)kv.Value / totalWords
-                    ));
+                    foreach (var item in counts)
+                    {
+                        list.Add((
+                            item.Key,
+                            (double)item.Value / totalWords
+                        ));
+                    }
                 }
 
                 list.Sort((a, b) =>
                 {
-                    int cmp = b.Share.CompareTo(a.Share);
+                    int comparison = b.Share.CompareTo(a.Share);
 
-                    return cmp != 0
-                        ? cmp
-                        : a.Letter.CompareTo(b.Letter);
+                    if (comparison != 0)
+                        return comparison;
+
+                    return a.Letter.CompareTo(b.Letter);
                 });
 
                 answer = list.ToArray();
@@ -427,14 +457,20 @@ namespace Lab6
             if (text != null)
             {
                 string[] numbers = GetNumbers(text);
-                int sum = 0;
+
+                long sum = 0;
 
                 for (int i = 0; i < numbers.Length; i++)
                 {
                     sum += Parse(numbers[i]);
                 }
 
-                answer = sum;
+                if (sum > int.MaxValue)
+                    answer = int.MaxValue;
+                else if (sum < int.MinValue)
+                    answer = int.MinValue;
+                else
+                    answer = (int)sum;
             }
 
             // end
@@ -451,29 +487,23 @@ namespace Lab6
 
             if (symbols != null)
             {
-                string[][] playerWords =
-                    new string[symbols.Length][];
+                words = new string[symbols.Length];
 
                 int[] scores = new int[symbols.Length];
 
                 for (int i = 0; i < symbols.Length; i++)
                 {
-                    if (symbols[i] == null)
-                        symbols[i] = new char[0];
+                    words[i] = ExtractPlayerWords(symbols[i]);
 
-                    playerWords[i] = ExtractPlayerWords(symbols[i]);
+                    int score = 0;
 
-                    int totalLetters = 0;
-
-                    for (int j = 0; j < playerWords[i].Length; j++)
+                    for (int j = 0; j < words[i].Length; j++)
                     {
-                        totalLetters += playerWords[i][j].Length;
+                        score += words[i][j].Length;
                     }
 
-                    scores[i] = totalLetters;
+                    scores[i] = score;
                 }
-
-                words = playerWords;
 
                 if (scores.Length > 0)
                 {
@@ -481,19 +511,20 @@ namespace Lab6
 
                     Array.Sort(sorted);
 
-                    int winner = sorted[sorted.Length - 1];
-
                     double median;
-                    int mid = sorted.Length / 2;
+                    int middle = sorted.Length / 2;
 
                     if (sorted.Length % 2 == 1)
                     {
-                        median = sorted[mid];
+                        median = sorted[middle];
                     }
                     else
                     {
-                        median = (sorted[mid - 1] + sorted[mid]) / 2.0;
+                        median = (sorted[middle - 1] +
+                                  sorted[middle]) / 2.0;
                     }
+
+                    int winner = sorted[sorted.Length - 1];
 
                     answer = winner - median;
                 }
