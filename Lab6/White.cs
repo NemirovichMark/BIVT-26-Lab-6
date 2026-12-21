@@ -1,5 +1,4 @@
-﻿using System;
-using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Lab6
 {
@@ -7,289 +6,247 @@ namespace Lab6
     {
         #region place for your methods (2+)
 
-        private bool IsPunctuation(char c)
+        private bool IsWord(char symbol)
         {
-            const string punctuation = ".!?,:\";–()[]{}/";
-            return punctuation.IndexOf(c) >= 0;
+            return Regex.IsMatch("" + symbol, @"[\p{L}\p{N}]");
         }
 
-        private bool IsDelimiter(char c)
+        private bool IsLetter(char symbol)
         {
-
-            if (c == '-' || c == '\'')
-                return false;
-
-            return char.IsWhiteSpace(c) ||
-                   char.IsSeparator(c) ||
-                   IsPunctuation(c);
+            return Regex.IsMatch("" + symbol, @"\p{L}");
         }
 
-        private bool IsWord(string token)
+        private bool IsVowel(char symbol)
         {
-            bool hasLetter = false;
-
-            foreach (char c in token)
-            {
-                if (char.IsLetter(c))
-                    hasLetter = true;
-                else if (c != '-' && c != '\'')
-                    return false;
-            }
-
-            return hasLetter;
+            string vowels = "аеёиоуыэюяАЕЁИОУЫЭЮЯaeiouyAEIOUY";
+            return vowels.IndexOf(symbol) != -1;
         }
 
-        private string[] GetWords(string text)
+        public int ConvertCharToInt(char digit)
         {
-            // Максимальное количество слов не может быть больше длины текста.
-            string[] words = new string[text.Length];
-            int wordCount = 0;
-            StringBuilder token = new StringBuilder();
-
-            foreach (char c in text)
-            {
-                if (!IsDelimiter(c))
-                {
-                    token.Append(c);
-                }
-                else if (token.Length > 0)
-                {
-                    string value = token.ToString();
-
-                    if (IsWord(value))
-                        words[wordCount++] = value;
-
-                    token.Clear();
-                }
-            }
-
-            if (token.Length > 0)
-            {
-                string value = token.ToString();
-
-                if (IsWord(value))
-                    words[wordCount++] = value;
-            }
-
-            Array.Resize(ref words, wordCount);
-            return words;
-        }
-
-        private int CountSentences(string text)
-        {
-            int count = 0;
-            bool hasContent = false;
-
-            for (int i = 0; i < text.Length; i++)
-            {
-                char c = text[i];
-
-                if (c == '.' &&
-                    i > 0 &&
-                    i < text.Length - 1 &&
-                    char.IsDigit(text[i - 1]) &&
-                    char.IsDigit(text[i + 1]))
-                {
-                    hasContent = true;
-                    continue;
-                }
-
-                if (c == '.' || c == '!' || c == '?')
-                {
-                    if (hasContent)
-                        count++;
-
-                    hasContent = false;
-
-                    while (i + 1 < text.Length &&
-                           (text[i + 1] == '.' ||
-                            text[i + 1] == '!' ||
-                            text[i + 1] == '?'))
-                    {
-                        i++;
-                    }
-                }
-                else if (!char.IsWhiteSpace(c))
-                {
-                    hasContent = true;
-                }
-            }
-
-            return count;
-        }
-
-        private int CountVowels(string word)
-        {
-            const string vowels = "аеёиоуыэюяaeiouy";
-            int count = 0;
-
-            foreach (char c in word)
-            {
-                if (vowels.IndexOf(char.ToLowerInvariant(c)) >= 0)
-                    count++;
-            }
-
-            return count;
-        }
-
-        private string ReplaceWord(string word, string[,] table)
-        {
-            for (int i = 0; i < table.GetLength(0); i++)
-            {
-                if (table[i, 0] == word)
-                    return table[i, 1] ?? "";
-            }
-
-            return word;
-        }
-
-        private int ConvertCharToInt(char digit)
-        {
-            return digit - '0';
-        }
-
-        private char[] GetDistinctLetters(char[] symbols)
-        {
-            char[] result = new char[symbols.Length];
-            int count = 0;
-
-            foreach (char c in symbols)
-            {
-                if (!char.IsLetter(c))
-                    continue;
-
-                bool alreadyExists = false;
-
-                for (int i = 0; i < count; i++)
-                {
-                    if (result[i] == c)
-                    {
-                        alreadyExists = true;
-                        break;
-                    }
-                }
-
-                if (!alreadyExists)
-                    result[count++] = c;
-            }
-
-            Array.Resize(ref result, count);
-            return result;
+            string digits = "0123456789";
+            return digits.IndexOf(digit);
         }
 
         #endregion
 
+        public string[] GetWords(string text)
+        {
+            string[] parts = text.Split(' ', '\t', '\n');
+            string[] words = new string[parts.Length];
+            int count = 0;
+
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string word = parts[i];
+
+                if (Regex.IsMatch(word, @"\p{N}"))
+                {
+                    continue;
+                }
+
+                int start = 0;
+                int end = word.Length - 1;
+
+                while (start <= end && !IsWord(word[start]))
+                {
+                    start++;
+                }
+                while (end >= start && !IsWord(word[end]))
+                {
+                    end--;
+                }
+
+                if (start <= end)
+                {
+                    words[count] = word.Substring(start, end - start + 1);
+                    count++;
+                }
+            }
+
+            string[] answer = new string[count];
+
+            for (int i = 0; i < count; i++)
+            {
+                answer[i] = words[i];
+            }
+
+            return answer;
+        }
         public double Task1(string text)
         {
+            double answer = 0;
+            // code here
             string[] words = GetWords(text);
-            int sentenceCount = CountSentences(text);
+            int punctuation = 0;
+            int sentences = 0;
 
-            if (sentenceCount == 0)
-                return 0;
-
-            int punctuationCount = 0;
-
-            foreach (char c in text)
+            for (int i = 0; i < text.Length; i++)
             {
-                if (IsPunctuation(c))
-                    punctuationCount++;
+                if (Regex.IsMatch("" + text[i], @"\p{P}")
+                    && text[i] != '-' && text[i] != '\'')
+                {
+                    punctuation++;
+
+                    bool dp = text[i] == '.'
+                        && i > 0
+                        && i + 1 < text.Length
+                        && text[i - 1] >= '0' && text[i - 1] <= '9'
+                        && text[i + 1] >= '0' && text[i + 1] <= '9';
+
+                    if ((text[i] == '.' && !dp)
+                        || text[i] == '!'
+                        || text[i] == '?')
+                    {
+                        sentences++;
+                    }
+                }
             }
 
-            return (double)(words.Length + punctuationCount) / sentenceCount;
+            if (sentences > 0)
+            {
+                answer = (double)(words.Length + punctuation) / sentences;
+            }
+            // end
+
+            return answer;
         }
 
-        public int Task2(string text, int syllable)
+        public int Task2(string text, int vowels)
         {
-            if (syllable <= 0)
-                return 0;
-
             int answer = 0;
 
-            foreach (string word in GetWords(text))
+            // code here
+            string[] words = GetWords(text);
+
+            for (int i = 0; i < words.Length; i++)
             {
-                int syllables = CountVowels(word);
+                int count = 0;
 
-                if (syllables == 0)
-                    syllables = 1;
-
-                if (syllables == syllable)
+                for (int j = 0; j < words[i].Length; j++)
+                {
+                    if (IsVowel(words[i][j]))
+                    {
+                        count++;
+                    }
+                }
+                if (count == 0)
+                {
+                    count = 1;
+                }
+                if (count == vowels)
+                {
                     answer++;
+                }
             }
+            // end
 
             return answer;
         }
 
         public string Task3(string text, string[,] table)
         {
-            if (table == null || table.GetLength(1) < 2)
-                return null;
-
-            StringBuilder result = new StringBuilder();
-            StringBuilder token = new StringBuilder();
-
-            for (int i = 0; i < text.Length; i++)
+            string answer = "";
+            // code here
+            int i = 0;
+            while (i < text.Length)
             {
-                char c = text[i];
-
-                if (!IsDelimiter(c))
+                if (IsWord(text[i]))
                 {
-                    token.Append(c);
+                    int start = i;
+
+                    while (i < text.Length && IsWord(text[i]))
+                    {
+                        i++;
+                    }
+                    string word = "";
+                    for (int j = start; j < i; j++)
+                    {
+                        word += text[j];
+                    }
+                    bool changed = false;
+
+                    for (int j = 0; j < table.GetLength(0); j++)
+                    {
+                        if (word == table[j, 0])
+                        {
+                            answer += table[j, 1];
+                            changed = true;
+                            break;
+                        }
+                    }
+
+                    if (!changed)
+                    {
+                        answer += word;
+                    }
                 }
                 else
                 {
-                    if (token.Length > 0)
-                    {
-                        string value = token.ToString();
-
-                        result.Append(IsWord(value)
-                            ? ReplaceWord(value, table)
-                            : value);
-
-                        token.Clear();
-                    }
-
-                    result.Append(c);
+                    answer += text[i];
+                    i++;
                 }
             }
-
-            if (token.Length > 0)
-            {
-                string value = token.ToString();
-
-                result.Append(IsWord(value)
-                    ? ReplaceWord(value, table)
-                    : value);
-            }
-
-            return result.ToString().TrimEnd();
+            // end
+            return answer;
         }
-
         public int Task4(string text)
         {
             int answer = 0;
-
-            foreach (char c in text)
+            // code here
+            for (int i = 0; i < text.Length; i++)
             {
-                if (c >= '0' && c <= '9')
-                    answer += ConvertCharToInt(c);
+                if (text[i] >= '0' && text[i] <= '9')
+                {
+                    answer += ConvertCharToInt(text[i]);
+                }
             }
-
+            // end
             return answer;
         }
-
         public int Task5(char[][] symbols, out char[][] letters)
         {
-            letters = new char[symbols.Length][];
             int answer = 0;
-
+            letters = new char[symbols.Length][];
+            // code here
             for (int i = 0; i < symbols.Length; i++)
             {
-                letters[i] = GetDistinctLetters(symbols[i]);
+                char[] unique = new char[symbols[i].Length];
+                int count = 0;
 
-                if (letters[i].Length > answer)
-                    answer = letters[i].Length;
+                for (int j = 0; j < symbols[i].Length; j++)
+                {
+                    if (IsLetter(symbols[i][j]))
+                    {
+                        int position = -1;
+
+                        for (int k = 0; k < count; k++)
+                        {
+                            if (unique[k] == symbols[i][j])
+                            {
+                                position = k;
+                                break;
+                            }
+                        }
+                        if (position == -1)
+                        {
+                            unique[count] = symbols[i][j];
+                            count++;
+                        }
+                    }
+                }
+                letters[i] = new char[count];
+                for (int j = 0; j < count; j++)
+                {
+                    letters[i][j] = unique[j];
+                }
+
+                if (count > answer)
+                {
+                    answer = count;
+                }
             }
-
+            // end
             return answer;
         }
     }
