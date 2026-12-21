@@ -1,0 +1,117 @@
+name: .NET Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+  issue_comment:
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  check-target:
+    runs-on: ubuntu-latest
+    outputs:
+      pr_valid: ${{ steps.check.outputs.pr_valid }}
+    steps:
+      - name: 🚫 Проверка PR в main
+        id: check
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          echo "Base branch: $PR_BASE"
+          if [ "$PR_BASE" = "main" ]; then
+            echo "::error::Нельзя отправлять работу в main ветку."
+            echo "pr_valid=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo "✅ PR направлен в '$PR_BASE', можно запускать тесты."
+          echo "pr_valid=true" >> "$GITHUB_OUTPUT"
+
+  tests:
+    name: Run test
+    runs-on: windows-latest
+    timeout-minutes: 10
+    needs: check-target
+    if: |
+      (github.event_name == 'pull_request' && needs.check-target.outputs.pr_valid == 'true') ||
+      github.event_name == 'push' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'issue_comment'
+    strategy:
+      matrix:
+        configuration: [Debug]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install .NET Core
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup MSBuild.exe
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore
+        run: dotnet restore Lab6/Lab6.sln
+
+      - name: Build
+        run: dotnet build Lab6/Lab6.sln --configuration ${{ matrix.configuration }} --no-restore
+
+      - name: Run tests (Purple→Blue→Green→White) (vstest)
+        id: cascade
+        shell: pwsh
+        env:
+          CFG: ${{ matrix.configuration }}
+        run: |
+          $proj = "Lab6test/Lab6test.csproj"
+          Write-Host "Building test project..."
+          dotnet build $proj -c $Env:CFG
+
+          $dll = Join-Path $PWD "Lab6test\bin\$Env:CFG\net8.0\Lab6test.dll"
+          Write-Host "Test DLL: $dll"
+          if (-not (Test-Path $dll)) {
+            Write-Error "DLL не найдена: $dll"
+            exit 1
+          }
+
+          $colors = @('Purple','Blue','Green','White')
+
+          foreach ($c in $colors) {
+            Write-Host "-------------------------------"
+            Write-Host "🔎 Попытка запустить тесты для класса: ${c}Test"
+
+            $filter = "FullyQualifiedName~${c}Test"
+            Write-Host "Используем фильтр: $filter"
+
+            dotnet vstest $dll --TestCaseFilter:"$filter" --Logger:"trx;LogFileName=test-$c.trx"
+
+            $rc = $LASTEXITCODE
+            if ($rc -eq 0) {
+              Write-Host "✅ Класс ${c}Test прошёл (exit $rc). Останавливаем каскад."
+              exit 0
+            } else {
+              Write-Host "❌ Класс ${c}Test не прошёл (exit $rc). Продолжаем к следующему."
+            }
+          }
+
+          Write-Host "❌ НИ ОДИН класс не прошёл."
+          exit 1
+
+      - name: Upload TRX
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trx-${{ matrix.configuration }}
+          path: "**/test-*.trx"
