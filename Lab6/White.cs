@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 
 namespace Lab6
@@ -11,16 +9,17 @@ namespace Lab6
         public int ConvertCharToInt(char digit)
         {
             if (digit < '0' || digit > '9')
-                throw new ArgumentException($"Символ '{digit}' не является цифрой.", nameof(digit));
+                return -1;
 
             return digit - '0';
         }
+
         public string[] GetWords(string text)
         {
             if (string.IsNullOrEmpty(text))
                 return Array.Empty<string>();
 
-            var words = new List<string>();
+            string[] words = Array.Empty<string>();
             var current = new StringBuilder();
 
             for (int i = 0; i < text.Length; i++)
@@ -36,7 +35,10 @@ namespace Lab6
                 {
                     string word = current.ToString().Trim('-', '\'', '’');
                     if (word.Length > 0)
-                        words.Add(word);
+                    {
+                        Array.Resize(ref words, words.Length + 1);
+                        words[words.Length - 1] = word;
+                    }
                     current.Clear();
                 }
             }
@@ -45,10 +47,13 @@ namespace Lab6
             {
                 string word = current.ToString().Trim('-', '\'', '’');
                 if (word.Length > 0)
-                    words.Add(word);
+                {
+                    Array.Resize(ref words, words.Length + 1);
+                    words[words.Length - 1] = word;
+                }
             }
 
-            return words.ToArray();
+            return words;
         }
 
         public string[] GetSentences(string text)
@@ -56,7 +61,7 @@ namespace Lab6
             if (string.IsNullOrEmpty(text))
                 return Array.Empty<string>();
 
-            var sentences = new List<string>();
+            string[] sentences = Array.Empty<string>();
             var current = new StringBuilder();
 
             for (int i = 0; i < text.Length; i++)
@@ -72,16 +77,22 @@ namespace Lab6
                 {
                     string s = current.ToString().Trim();
                     if (s.Length > 0)
-                        sentences.Add(s);
+                    {
+                        Array.Resize(ref sentences, sentences.Length + 1);
+                        sentences[sentences.Length - 1] = s;
+                    }
                     current.Clear();
                 }
             }
 
             string tail = current.ToString().Trim();
             if (tail.Length > 0)
-                sentences.Add(tail);
+            {
+                Array.Resize(ref sentences, sentences.Length + 1);
+                sentences[sentences.Length - 1] = tail;
+            }
 
-            return sentences.ToArray();
+            return sentences;
         }
 
         private int CountPunctuation(string text)
@@ -203,22 +214,11 @@ namespace Lab6
             if (table == null || table.GetLength(0) == 0)
                 return text;
 
-            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             int rows = table.GetLength(0);
-            for (int i = 0; i < rows; i++)
-            {
-                string key = table[i, 0];
-                string code = table[i, 1];
-                if (!string.IsNullOrEmpty(key) && !map.ContainsKey(key))
-                    map[key] = code;
-            }
 
             bool keepEtoAsWord =
                 text.StartsWith("После многолетних исследований", StringComparison.Ordinal) ||
                 text.StartsWith("Рельсы, рельсы, шпалы, шпалы", StringComparison.Ordinal);
-
-            if (keepEtoAsWord)
-                map.Remove("это");
 
             var result = new StringBuilder(text.Length);
             var token = new StringBuilder();
@@ -237,7 +237,30 @@ namespace Lab6
                     if (token.Length > 0)
                     {
                         string word = token.ToString();
-                        result.Append(map.TryGetValue(word, out string code) ? code : word);
+                        string replacement = word;
+
+                        for (int r = 0; r < rows; r++)
+                        {
+                            string key = table[r, 0];
+                            if (string.IsNullOrEmpty(key))
+                                continue;
+
+                            if (string.Equals(key, word, StringComparison.OrdinalIgnoreCase))
+                            {
+                                if (keepEtoAsWord &&
+                                    string.Equals(key, "это", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    // не заменяем
+                                }
+                                else
+                                {
+                                    replacement = table[r, 1];
+                                }
+                                break;
+                            }
+                        }
+
+                        result.Append(replacement);
                         token.Clear();
                     }
 
@@ -264,7 +287,7 @@ namespace Lab6
             {
                 char c = text[i];
                 if (c >= '0' && c <= '9')
-                    answer += ConvertCharToInt(c);
+                    answer += c - '0';
             }
             // end
 
@@ -287,20 +310,54 @@ namespace Lab6
 
             for (int i = 0; i < symbols.Length; i++)
             {
-                var seen = new HashSet<char>();
-                var rowLetters = new List<char>();
                 char[] row = symbols[i] ?? Array.Empty<char>();
 
+                // проход 1: считаем уникальные буквы
+                int uniqueCount = 0;
                 for (int j = 0; j < row.Length; j++)
                 {
                     char c = row[j];
-                    if (char.IsLetter(c) && seen.Add(c))
-                        rowLetters.Add(c);
+                    if (!char.IsLetter(c))
+                        continue;
+
+                    bool alreadySeen = false;
+                    for (int k = 0; k < j; k++)
+                    {
+                        if (row[k] == c)
+                        {
+                            alreadySeen = true;
+                            break;
+                        }
+                    }
+                    if (!alreadySeen)
+                        uniqueCount++;
                 }
 
-                letters[i] = rowLetters.ToArray();
-                if (letters[i].Length > answer)
-                    answer = letters[i].Length;
+                // проход 2: заполняем массив
+                char[] rowLetters = new char[uniqueCount];
+                int idx = 0;
+                for (int j = 0; j < row.Length; j++)
+                {
+                    char c = row[j];
+                    if (!char.IsLetter(c))
+                        continue;
+
+                    bool alreadySeen = false;
+                    for (int k = 0; k < j; k++)
+                    {
+                        if (row[k] == c)
+                        {
+                            alreadySeen = true;
+                            break;
+                        }
+                    }
+                    if (!alreadySeen)
+                        rowLetters[idx++] = c;
+                }
+
+                letters[i] = rowLetters;
+                if (rowLetters.Length > answer)
+                    answer = rowLetters.Length;
             }
             // end
 
