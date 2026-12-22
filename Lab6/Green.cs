@@ -125,7 +125,7 @@ namespace Lab6
             for (int i = 0; i < symbols.Length; i++)
             {
                 string message = new string(symbols[i]);
-                sentences[i] = System.Text.RegularExpressions.Regex.Matches(message, @"[^.!?\s][^.!?]*[.!?]+")
+                sentences[i] = System.Text.RegularExpressions.Regex.Matches(message, @"[^.!?\s](?:[^.!?]|(?<=\d)\.(?=\d))*(?:(?!(?<=\d)\.(?=\d))[.!?])+")
                     .Select(m => m.Value.Trim()).ToArray();
                 int count = sentences[i].Length;
                 maximum = Math.Max(maximum, count);
