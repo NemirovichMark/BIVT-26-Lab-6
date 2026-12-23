@@ -1,0 +1,15 @@
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6.deps.json
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6.runtimeconfig.json
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6.dll
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/bin/Debug/net8.0/Lab6.pdb
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.GeneratedMSBuildEditorConfig.editorconfig
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.AssemblyInfoInputs.cache
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.AssemblyInfo.cs
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.csproj.CoreCompileInputs.cache
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.sourcelink.json
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.dll
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/refint/Lab6.dll
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.pdb
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/Lab6.genruntimeconfig.cache
+/Users/sinan/RiderProjects/BIVT-26-Lab-6/Lab6/obj/Debug/net8.0/ref/Lab6.dll
