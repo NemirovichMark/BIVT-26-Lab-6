@@ -1,0 +1,17 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=23f36b86_002D77f4_002D49fd_002Da7b9_002D73cdbbf2cd9c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Test01" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;MSTest::1A7D3CF2-F01B-EE3F-B407-2F27A8D69D0E::net8.0::Lab6test.GreenTest.Test01&lt;/TestId&gt;
+    &lt;TestId&gt;MSTest::1A7D3CF2-F01B-EE3F-B407-2F27A8D69D0E::net8.0::Lab6test.GreenTest.Test02&lt;/TestId&gt;
+    &lt;TestId&gt;MSTest::1A7D3CF2-F01B-EE3F-B407-2F27A8D69D0E::net8.0::Lab6test.GreenTest.Test03&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4219f842_002D4195_002D4b04_002D9300_002D0bc03d0b1deb/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Test04" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;MSTest::1A7D3CF2-F01B-EE3F-B407-2F27A8D69D0E::net8.0::Lab6test.GreenTest.Test04&lt;/TestId&gt;
+    &lt;TestId&gt;MSTest::1A7D3CF2-F01B-EE3F-B407-2F27A8D69D0E::net8.0::Lab6test.GreenTest.Test05&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;Solution /&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
